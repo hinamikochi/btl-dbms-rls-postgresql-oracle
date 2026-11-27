@@ -1,0 +1,18 @@
+﻿Nạp từ export_wallet_1m_*.csv
+  branches     :         5 dòng  (0.1 s)
+  customers    :    20,000 dòng  (0.6 s)
+  wallets      :    25,000 dòng  (0.2 s)
+  transactions : 1,000,000 dòng  (37.0 s)
+  staff        :         3 dòng  (0.0 s)
+Thu thập thống kê ...
+
+--- Số dòng từng bảng
+  branches                   5
+  customers             20,000
+  wallets               25,000
+  transactions       1,000,000
+  staff                      3
+  shift_assignments          4
+
+--- md5 tập giao dịch (so với md5_transactions của PostgreSQL)
+  md5_transactions = df4441e5d5fc95003326a07dac5b8f57

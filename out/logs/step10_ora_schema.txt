@@ -1,0 +1,60 @@
+﻿
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+TABLE_NAME
+--------------------------------------------------------------------------------
+BRANCHES
+CUSTOMERS
+SHIFT_ASSIGNMENTS
+STAFF
+TRANSACTIONS
+WALLETS
+
+6 rows selected.
+

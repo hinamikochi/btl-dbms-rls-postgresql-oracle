@@ -1,0 +1,216 @@
+﻿
+Context created.
+
+
+Package created.
+
+
+Package body created.
+
+
+Trigger created.
+
+
+Function created.
+
+
+Function created.
+
+
+Function created.
+
+
+PL/SQL procedure successfully completed.
+
+
+View created.
+
+
+View created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+OBJECT_NAME
+--------------------------------------------------------------------------------
+POLICY_NAME
+--------------------------------------------------------------------------------
+SEL UPD CHK ENA POLICY_TYPE
+--- --- --- --- ------------------------
+CUSTOMERS
+CUST_SELECT
+YES NO	NO  YES CONTEXT_SENSITIVE
+
+CUSTOMERS
+CUST_UPDATE
+NO  YES YES YES CONTEXT_SENSITIVE
+
+OBJECT_NAME
+--------------------------------------------------------------------------------
+POLICY_NAME
+--------------------------------------------------------------------------------
+SEL UPD CHK ENA POLICY_TYPE
+--- --- --- --- ------------------------
+
+TRANSACTIONS
+TX_SELECT
+YES NO	NO  YES CONTEXT_SENSITIVE
+
+WALLETS
+WAL_SELECT
+
+OBJECT_NAME
+--------------------------------------------------------------------------------
+POLICY_NAME
+--------------------------------------------------------------------------------
+SEL UPD CHK ENA POLICY_TYPE
+--- --- --- --- ------------------------
+YES NO	NO  YES CONTEXT_SENSITIVE
+
+
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+APP_CUSTOMER
+BRANCHES
+SELECT
+
+APP_CUSTOMER
+TRANSACTIONS
+SELECT
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+
+APP_CUSTOMER
+V_CUSTOMERS_FULL
+SELECT
+
+APP_CUSTOMER
+V_CUSTOMERS_SUPPORT
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+SELECT
+
+APP_CUSTOMER
+WALLETS
+SELECT
+
+APP_KYC
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+BRANCHES
+SELECT
+
+APP_KYC
+TRANSACTIONS
+SELECT
+
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+APP_KYC
+V_CUSTOMERS_FULL
+SELECT
+
+APP_KYC
+V_CUSTOMERS_SUPPORT
+SELECT
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+
+APP_KYC
+WALLETS
+SELECT
+
+APP_SUPPORT
+BRANCHES
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+SELECT
+
+APP_SUPPORT
+TRANSACTIONS
+SELECT
+
+APP_SUPPORT
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+V_CUSTOMERS_SUPPORT
+SELECT
+
+APP_SUPPORT
+WALLETS
+SELECT
+
+
+14 rows selected.
+
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+COLUMN_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+APP_KYC
+V_CUSTOMERS_FULL
+BRANCH_ID
+UPDATE
+
+

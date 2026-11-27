@@ -1,0 +1,95 @@
+﻿REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+psql.exe : psql:C:/btl/sql/03_security_policies.sql:34: NOTICE:  policy "sa_self" for relation 
+"wallet.shift_assignments" does not exist, skipping
+At line:1 char:481
++ ... allet_1m'){ & $psql -U postgres -d $db -v ON_ERROR_STOP=1 -f C:/btl/s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:C:/btl/sql...exist, skipping:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+DROP POLICY
+psql:C:/btl/sql/03_security_policies.sql:35: NOTICE:  policy "c_owner_select" for relation "wallet.customers" does not 
+exist, skipping
+DROP POLICY
+psql:C:/btl/sql/03_security_policies.sql:36: NOTICE:  policy "c_staff_select" for relation "wallet.customers" does not 
+exist, skipping
+DROP POLICY
+psql:C:/btl/sql/03_security_policies.sql:37: NOTICE:  policy "c_kyc_update" for relation "wallet.customers" does not 
+exist, skipping
+DROP POLICY
+DROP POLICY
+psql:C:/btl/sql/03_security_policies.sql:38: NOTICE:  policy "w_visible" for relation "wallet.wallets" does not exist, 
+skipping
+DROP POLICY
+psql:C:/btl/sql/03_security_policies.sql:39: NOTICE:  policy "t_visible" for relation "wallet.transactions" does not 
+exist, skipping
+DROP POLICY
+psql:C:/btl/sql/03_security_policies.sql:40: NOTICE:  policy "t_owner_insert" for relation "wallet.transactions" does 
+not exist, skipping
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+--- Bảng bật RLS
+      relname      | relrowsecurity | relforcerowsecurity 
+-------------------+----------------+---------------------
+ branches          | f              | f
+ customers         | t              | f
+ shift_assignments | t              | f
+ staff             | f              | f
+ transactions      | t              | f
+ wallets           | t              | f
+(6 rows)
+
+--- Chính sách
+     tablename     |   policyname   |  cmd   |               roles                
+-------------------+----------------+--------+------------------------------------
+ customers         | c_kyc_update   | UPDATE | {app_kyc}
+ customers         | c_owner_select | SELECT | {app_customer}
+ customers         | c_staff_select | SELECT | {app_kyc,app_support}
+ shift_assignments | sa_self        | SELECT | {app_kyc,app_support}
+ transactions      | t_owner_insert | INSERT | {app_customer}
+ transactions      | t_visible      | SELECT | {app_customer,app_kyc,app_support}
+ wallets           | w_visible      | SELECT | {app_customer,app_kyc,app_support}
+(7 rows)
+
+--- Quyền theo cột trên customers
+   grantee    | column_name |     quyen      
+--------------+-------------+----------------
+ app_customer | branch_id   | SELECT
+ app_customer | created_at  | SELECT
+ app_customer | customer_id | SELECT
+ app_customer | full_name   | SELECT
+ app_customer | owner_role  | SELECT
+ app_customer | phone       | SELECT
+ app_customer | phone_last4 | SELECT
+ app_kyc      | branch_id   | SELECT, UPDATE
+ app_kyc      | created_at  | SELECT
+ app_kyc      | customer_id | SELECT
+ app_kyc      | full_name   | SELECT
+ app_kyc      | owner_role  | SELECT
+ app_kyc      | phone       | SELECT
+ app_kyc      | phone_last4 | SELECT
+ app_support  | branch_id   | SELECT
+ app_support  | customer_id | SELECT
+ app_support  | full_name   | SELECT
+ app_support  | phone_last4 | SELECT
+(18 rows)
+

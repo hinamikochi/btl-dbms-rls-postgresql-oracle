@@ -1,0 +1,3 @@
+﻿C0: đã ghi plan_pg_wallet_1m_C0.txt, result_pg_wallet_1m_C0.txt
+C1: đã ghi plan_pg_wallet_1m_C1.txt, result_pg_wallet_1m_C1.txt
+C2: đã ghi plan_pg_wallet_1m_C2.txt, result_pg_wallet_1m_C2.txt

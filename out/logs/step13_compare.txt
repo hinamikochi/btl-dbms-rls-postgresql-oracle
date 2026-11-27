@@ -1,0 +1,5 @@
+﻿Đã ghi bang_6_1_1m.csv
+Đã ghi cross_equivalence_1m.csv
+  1m: 24/24 ví trả về kết quả giống hệt giữa hai hệ
+Đã ghi derived_p95.csv
+Đã lưu bieu_do_6_1_p95_change.png

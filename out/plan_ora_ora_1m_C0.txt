@@ -1,0 +1,77 @@
+### ora_1m C0 vi 1  SQL_ID=a5gtq29g2dhvg CHILD=0
+SQL_ID  a5gtq29g2dhvg, child number 0
+-------------------------------------
+SELECT /*+ gather_plan_statistics */ /* RQ3_ora_1m_C0_W1_001714 */ 
+t.transaction_id, t.occurred_at, t.amount, c.phone_last4 FROM 
+wallet.transactions t JOIN wallet.wallets w              ON w.wallet_id 
+  = t.wallet_id JOIN wallet.v_customers_support c  ON c.customer_id = 
+w.customer_id WHERE t.wallet_id = :w ORDER BY t.occurred_at DESC, 
+t.transaction_id DESC FETCH FIRST 20 ROWS ONLY
+ 
+Plan hash value: 113332526
+ 
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                               | Name         | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+---------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                        |              |      1 |        |     20 |00:00:00.03 |   10040 |       |       |          |
+|*  1 |  COUNT STOPKEY                          |              |      1 |        |     20 |00:00:00.03 |   10040 |       |       |          |
+|   2 |   VIEW                                  |              |      1 |     40 |     20 |00:00:00.03 |   10040 |       |       |          |
+|*  3 |    SORT ORDER BY STOPKEY                |              |      1 |     40 |     20 |00:00:00.03 |   10040 |  4096 |  4096 | 4096  (0)|
+|   4 |     NESTED LOOPS                        |              |      1 |     40 |  10000 |00:00:00.03 |   10040 |       |       |          |
+|   5 |      NESTED LOOPS                       |              |      1 |      1 |      1 |00:00:00.01 |       6 |       |       |          |
+|   6 |       TABLE ACCESS BY INDEX ROWID       | WALLETS      |      1 |      1 |      1 |00:00:00.01 |       3 |       |       |          |
+|*  7 |        INDEX UNIQUE SCAN                | SYS_C008912  |      1 |      1 |      1 |00:00:00.01 |       2 |       |       |          |
+|   8 |       TABLE ACCESS BY INDEX ROWID       | CUSTOMERS    |      1 |      1 |      1 |00:00:00.01 |       3 |       |       |          |
+|*  9 |        INDEX UNIQUE SCAN                | SYS_C008906  |      1 |      1 |      1 |00:00:00.01 |       2 |       |       |          |
+|  10 |      TABLE ACCESS BY INDEX ROWID BATCHED| TRANSACTIONS |      1 |     40 |  10000 |00:00:00.03 |   10034 |       |       |          |
+|* 11 |       INDEX RANGE SCAN                  | IX_TX_WALLET |      1 |     40 |  10000 |00:00:00.01 |      34 |       |       |          |
+---------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter(ROWNUM<=20)
+   3 - filter(ROWNUM<=20)
+   7 - access("W"."WALLET_ID"=:W)
+   9 - access("CUSTOMER_ID"="W"."CUSTOMER_ID")
+  11 - access("T"."WALLET_ID"=:W)
+ 
+
+### ora_1m C0 vi 20001  SQL_ID=ffrvuvm4frjky CHILD=0
+SQL_ID  ffrvuvm4frjky, child number 0
+-------------------------------------
+SELECT /*+ gather_plan_statistics */ /* RQ3_ora_1m_C0_W20001_001714 */ 
+t.transaction_id, t.occurred_at, t.amount, c.phone_last4 FROM 
+wallet.transactions t JOIN wallet.wallets w              ON w.wallet_id 
+  = t.wallet_id JOIN wallet.v_customers_support c  ON c.customer_id = 
+w.customer_id WHERE t.wallet_id = :w ORDER BY t.occurred_at DESC, 
+t.transaction_id DESC FETCH FIRST 20 ROWS ONLY
+ 
+Plan hash value: 113332526
+ 
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                               | Name         | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+---------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                        |              |      1 |        |     17 |00:00:00.01 |      26 |       |       |          |
+|*  1 |  COUNT STOPKEY                          |              |      1 |        |     17 |00:00:00.01 |      26 |       |       |          |
+|   2 |   VIEW                                  |              |      1 |     40 |     17 |00:00:00.01 |      26 |       |       |          |
+|*  3 |    SORT ORDER BY STOPKEY                |              |      1 |     40 |     17 |00:00:00.01 |      26 |  2048 |  2048 | 2048  (0)|
+|   4 |     NESTED LOOPS                        |              |      1 |     40 |     17 |00:00:00.01 |      26 |       |       |          |
+|   5 |      NESTED LOOPS                       |              |      1 |      1 |      1 |00:00:00.01 |       6 |       |       |          |
+|   6 |       TABLE ACCESS BY INDEX ROWID       | WALLETS      |      1 |      1 |      1 |00:00:00.01 |       3 |       |       |          |
+|*  7 |        INDEX UNIQUE SCAN                | SYS_C008912  |      1 |      1 |      1 |00:00:00.01 |       2 |       |       |          |
+|   8 |       TABLE ACCESS BY INDEX ROWID       | CUSTOMERS    |      1 |      1 |      1 |00:00:00.01 |       3 |       |       |          |
+|*  9 |        INDEX UNIQUE SCAN                | SYS_C008906  |      1 |      1 |      1 |00:00:00.01 |       2 |       |       |          |
+|  10 |      TABLE ACCESS BY INDEX ROWID BATCHED| TRANSACTIONS |      1 |     40 |     17 |00:00:00.01 |      20 |       |       |          |
+|* 11 |       INDEX RANGE SCAN                  | IX_TX_WALLET |      1 |     40 |     17 |00:00:00.01 |       3 |       |       |          |
+---------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter(ROWNUM<=20)
+   3 - filter(ROWNUM<=20)
+   7 - access("W"."WALLET_ID"=:W)
+   9 - access("CUSTOMER_ID"="W"."CUSTOMER_ID")
+  11 - access("T"."WALLET_ID"=:W)
+ 

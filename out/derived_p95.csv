@@ -1,0 +1,9 @@
+system,scale,group,transition,from_ms,to_ms,pct_change
+PostgreSQL,1m,nhieu,C0->C1,7.9788,21.7520,172.6
+PostgreSQL,1m,nhieu,C1->C2,21.7520,0.4552,-97.9
+PostgreSQL,1m,it,C0->C1,0.4163,0.6517,56.5
+PostgreSQL,1m,it,C1->C2,0.6517,0.3988,-38.8
+Oracle,1m,nhieu,C0->C1,28.9247,34.4651,19.2
+Oracle,1m,nhieu,C1->C2,34.4651,0.3120,-99.1
+Oracle,1m,it,C0->C1,0.8327,0.9911,19.0
+Oracle,1m,it,C1->C2,0.9911,0.3209,-67.6

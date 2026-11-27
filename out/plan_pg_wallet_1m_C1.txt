@@ -1,0 +1,147 @@
+### wallet_1m C1  phiên đăng nhập: sp_01  lúc 2026-11-26 16:13:34 UTC
+
+### vi 1 (nhieu giao dich)
+Limit  (cost=1010.19..1010.22 rows=12 width=27) (actual time=19.690..19.693 rows=20.00 loops=1)
+  Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+  Buffers: shared hit=70022
+  ->  Sort  (cost=1010.19..1010.22 rows=12 width=27) (actual time=19.689..19.691 rows=20.00 loops=1)
+        Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+        Sort Key: t.occurred_at DESC, t.transaction_id DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=70022
+        ->  Nested Loop  (cost=1.00..1009.98 rows=12 width=27) (actual time=0.056..18.886 rows=10000.00 loops=1)
+              Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+              Buffers: shared hit=70022
+              ->  Nested Loop  (cost=0.57..27.14 rows=1 width=13) (actual time=0.036..0.038 rows=1.00 loops=1)
+                    Output: w.wallet_id, c.phone_last4
+                    Inner Unique: true
+                    Buffers: shared hit=11
+                    ->  Index Scan using wallets_pkey on wallet.wallets w  (cost=0.29..17.72 rows=1 width=16) (actual time=0.028..0.029 rows=1.00 loops=1)
+                          Output: w.wallet_id, w.customer_id, w.currency, w.opened_at
+                          Index Cond: (w.wallet_id = $1)
+                          Filter: EXISTS(SubPlan 17)
+                          Index Searches: 1
+                          Buffers: shared hit=7
+                          SubPlan 17
+                            ->  Index Scan using customers_pkey on wallet.customers c_2  (cost=0.29..9.41 rows=1 width=0) (actual time=0.020..0.020 rows=1.00 loops=1)
+                                  Index Cond: (c_2.customer_id = w.customer_id)
+                                  Filter: (ANY (c_2.branch_id = (hashed SubPlan 16).col1))
+                                  Index Searches: 1
+                                  Buffers: shared hit=4
+                                  SubPlan 16
+                                    ->  Seq Scan on wallet.shift_assignments s_1  (cost=0.00..1.10 rows=1 width=5) (actual time=0.012..0.012 rows=1.00 loops=1)
+                                          Output: s_1.branch_id
+                                          Filter: ((s_1.shift_start <= now()) AND (now() < s_1.shift_end) AND ((s_1.staff_role)::text = CURRENT_USER))
+                                          Rows Removed by Filter: 3
+                                          Buffers: shared hit=1
+                    ->  Index Scan using customers_pkey on wallet.customers c  (cost=0.29..9.41 rows=1 width=13) (actual time=0.008..0.008 rows=1.00 loops=1)
+                          Output: c.customer_id, c.full_name, c.branch_id, c.owner_role, c.phone, c.phone_last4, c.created_at
+                          Index Cond: (c.customer_id = w.customer_id)
+                          Filter: (ANY (c.branch_id = (hashed SubPlan 22).col1))
+                          Index Searches: 1
+                          Buffers: shared hit=4
+                          SubPlan 22
+                            ->  Seq Scan on wallet.shift_assignments s_2  (cost=0.00..1.10 rows=1 width=5) (actual time=0.003..0.003 rows=1.00 loops=1)
+                                  Output: s_2.branch_id
+                                  Filter: ((s_2.shift_start <= now()) AND (now() < s_2.shift_end) AND ((s_2.staff_role)::text = CURRENT_USER))
+                                  Rows Removed by Filter: 3
+                                  Buffers: shared hit=1
+              ->  Index Scan using ix_tx_wallet on wallet.transactions t  (cost=0.42..982.61 rows=23 width=30) (actual time=0.019..18.148 rows=10000.00 loops=1)
+                    Output: t.transaction_id, t.wallet_id, t.occurred_at, t.amount, t.tx_type, t.meta
+                    Index Cond: (t.wallet_id = $1)
+                    Filter: EXISTS(SubPlan 7)
+                    Index Searches: 1
+                    Buffers: shared hit=70011
+                    SubPlan 7
+                      ->  Index Scan using wallets_pkey on wallet.wallets w_1  (cost=0.29..17.72 rows=1 width=0) (actual time=0.001..0.001 rows=1.00 loops=10000)
+                            Index Cond: (w_1.wallet_id = t.wallet_id)
+                            Filter: EXISTS(SubPlan 3)
+                            Index Searches: 10000
+                            Buffers: shared hit=60001
+                            SubPlan 3
+                              ->  Index Scan using customers_pkey on wallet.customers c_1  (cost=0.29..9.41 rows=1 width=0) (actual time=0.001..0.001 rows=1.00 loops=10000)
+                                    Index Cond: (c_1.customer_id = w_1.customer_id)
+                                    Filter: (ANY (c_1.branch_id = (hashed SubPlan 2).col1))
+                                    Index Searches: 10000
+                                    Buffers: shared hit=30001
+                                    SubPlan 2
+                                      ->  Seq Scan on wallet.shift_assignments s  (cost=0.00..1.10 rows=1 width=5) (actual time=0.005..0.005 rows=1.00 loops=1)
+                                            Output: s.branch_id
+                                            Filter: ((s.shift_start <= now()) AND (now() < s.shift_end) AND ((s.staff_role)::text = CURRENT_USER))
+                                            Rows Removed by Filter: 3
+                                            Buffers: shared hit=1
+Planning Time: 0.012 ms
+Execution Time: 19.767 ms
+
+### vi 20001 (it giao dich)
+Limit  (cost=1010.19..1010.22 rows=12 width=27) (actual time=0.080..0.082 rows=17.00 loops=1)
+  Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+  Buffers: shared hit=134
+  ->  Sort  (cost=1010.19..1010.22 rows=12 width=27) (actual time=0.080..0.081 rows=17.00 loops=1)
+        Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+        Sort Key: t.occurred_at DESC, t.transaction_id DESC
+        Sort Method: quicksort  Memory: 26kB
+        Buffers: shared hit=134
+        ->  Nested Loop  (cost=1.00..1009.98 rows=12 width=27) (actual time=0.043..0.076 rows=17.00 loops=1)
+              Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+              Buffers: shared hit=134
+              ->  Nested Loop  (cost=0.57..27.14 rows=1 width=13) (actual time=0.027..0.028 rows=1.00 loops=1)
+                    Output: w.wallet_id, c.phone_last4
+                    Inner Unique: true
+                    Buffers: shared hit=11
+                    ->  Index Scan using wallets_pkey on wallet.wallets w  (cost=0.29..17.72 rows=1 width=16) (actual time=0.020..0.020 rows=1.00 loops=1)
+                          Output: w.wallet_id, w.customer_id, w.currency, w.opened_at
+                          Index Cond: (w.wallet_id = $1)
+                          Filter: EXISTS(SubPlan 17)
+                          Index Searches: 1
+                          Buffers: shared hit=7
+                          SubPlan 17
+                            ->  Index Scan using customers_pkey on wallet.customers c_2  (cost=0.29..9.41 rows=1 width=0) (actual time=0.014..0.014 rows=1.00 loops=1)
+                                  Index Cond: (c_2.customer_id = w.customer_id)
+                                  Filter: (ANY (c_2.branch_id = (hashed SubPlan 16).col1))
+                                  Index Searches: 1
+                                  Buffers: shared hit=4
+                                  SubPlan 16
+                                    ->  Seq Scan on wallet.shift_assignments s_1  (cost=0.00..1.10 rows=1 width=5) (actual time=0.008..0.008 rows=1.00 loops=1)
+                                          Output: s_1.branch_id
+                                          Filter: ((s_1.shift_start <= now()) AND (now() < s_1.shift_end) AND ((s_1.staff_role)::text = CURRENT_USER))
+                                          Rows Removed by Filter: 3
+                                          Buffers: shared hit=1
+                    ->  Index Scan using customers_pkey on wallet.customers c  (cost=0.29..9.41 rows=1 width=13) (actual time=0.007..0.007 rows=1.00 loops=1)
+                          Output: c.customer_id, c.full_name, c.branch_id, c.owner_role, c.phone, c.phone_last4, c.created_at
+                          Index Cond: (c.customer_id = w.customer_id)
+                          Filter: (ANY (c.branch_id = (hashed SubPlan 22).col1))
+                          Index Searches: 1
+                          Buffers: shared hit=4
+                          SubPlan 22
+                            ->  Seq Scan on wallet.shift_assignments s_2  (cost=0.00..1.10 rows=1 width=5) (actual time=0.003..0.003 rows=1.00 loops=1)
+                                  Output: s_2.branch_id
+                                  Filter: ((s_2.shift_start <= now()) AND (now() < s_2.shift_end) AND ((s_2.staff_role)::text = CURRENT_USER))
+                                  Rows Removed by Filter: 3
+                                  Buffers: shared hit=1
+              ->  Index Scan using ix_tx_wallet on wallet.transactions t  (cost=0.42..982.61 rows=23 width=30) (actual time=0.015..0.045 rows=17.00 loops=1)
+                    Output: t.transaction_id, t.wallet_id, t.occurred_at, t.amount, t.tx_type, t.meta
+                    Index Cond: (t.wallet_id = $1)
+                    Filter: EXISTS(SubPlan 7)
+                    Index Searches: 1
+                    Buffers: shared hit=123
+                    SubPlan 7
+                      ->  Index Scan using wallets_pkey on wallet.wallets w_1  (cost=0.29..17.72 rows=1 width=0) (actual time=0.002..0.002 rows=1.00 loops=17)
+                            Index Cond: (w_1.wallet_id = t.wallet_id)
+                            Filter: EXISTS(SubPlan 3)
+                            Index Searches: 17
+                            Buffers: shared hit=103
+                            SubPlan 3
+                              ->  Index Scan using customers_pkey on wallet.customers c_1  (cost=0.29..9.41 rows=1 width=0) (actual time=0.001..0.001 rows=1.00 loops=17)
+                                    Index Cond: (c_1.customer_id = w_1.customer_id)
+                                    Filter: (ANY (c_1.branch_id = (hashed SubPlan 2).col1))
+                                    Index Searches: 17
+                                    Buffers: shared hit=52
+                                    SubPlan 2
+                                      ->  Seq Scan on wallet.shift_assignments s  (cost=0.00..1.10 rows=1 width=5) (actual time=0.005..0.005 rows=1.00 loops=1)
+                                            Output: s.branch_id
+                                            Filter: ((s.shift_start <= now()) AND (now() < s.shift_end) AND ((s.staff_role)::text = CURRENT_USER))
+                                            Rows Removed by Filter: 3
+                                            Buffers: shared hit=1
+Planning Time: 0.008 ms
+Execution Time: 0.138 ms

@@ -1,0 +1,29 @@
+﻿R1-01  ĐẠT  u_owner_a  Chủ ví đọc toàn bộ customers
+R1-02  ĐẠT  u_owner_a  Chủ ví đọc hồ sơ khách 6 của người khác (cùng chi nhánh)
+R1-03  ĐẠT  u_owner_a  Chủ ví JOIN customers-wallets-transactions (số dòng:md5 tập mã)
+R1-04  ĐẠT  sp_01      Hỗ trợ BR01 trong ca, JOIN 3 bảng, 20 GD mới nhất ví 20001
+R1-05  ĐẠT  sp_01      Hỗ trợ BR01, 20 GD mới nhất ví 1 (có thời điểm trùng ở ranh giới)
+R1-06  ĐẠT  sp_01      Hỗ trợ BR01 JOIN 3 bảng trên ví 3 của khách BR03 (sai chi nhánh)
+R1-07  ĐẠT  sp_01      Hỗ trợ BR01 đếm GD ví 3 chỉ từ transactions, không JOIN
+R1-08  ĐẠT  sp_01      Số hồ sơ hỗ trợ BR01 thấy được
+R1-09  ĐẠT  kyc_01     Số hồ sơ KYC (ca BR01 + BR02) thấy được
+R1-10  ĐẠT  sp_01      Truy cập ngay sau thời điểm đầu ca
+R1-11  ĐẠT  sp_01      Truy cập trước đầu ca 10 giây
+R1-12  ĐẠT  sp_01      Truy cập 10 giây trước cuối ca
+R1-13  ĐẠT  sp_01      Truy cập ngay sau thời điểm cuối ca
+R1-14  ĐẠT  kyc_01     UPDATE hợp lệ: khách 6 BR01 -> BR02
+R1-15  ĐẠT  kyc_01     UPDATE dòng bị ẩn: khách 3 (BR03) -> BR02
+R1-16  ĐẠT  kyc_01     UPDATE đưa khách 6 sang BR03 (ngoài phạm vi) -> WITH CHECK chặn
+R1-17  ĐẠT  postgres   Chi nhánh khách 6 sau các ca UPDATE (giá trị gốc được giữ)
+R1-18  ĐẠT  sp_01      Hỗ trợ thử UPDATE branch_id (không có quyền UPDATE)
+R1-19  ĐẠT  u_owner_a  Chủ ví tạo giao dịch trên ví 20001 của mình
+R1-20  ĐẠT  u_owner_a  Chủ ví tạo giao dịch trên ví 6 của người khác -> WITH CHECK chặn
+R1-21  ĐẠT  sp_01      Hỗ trợ thử tạo giao dịch (không có quyền INSERT)
+R1-22  ĐẠT  postgres   ĐỐI CHỨNG: superuser đếm GD ví 3 (bỏ qua RLS, khác R1-07)
+R2-01  ĐẠT  sp_01      Hỗ trợ đọc phone_last4 khách 1
+R2-02  ĐẠT  sp_01      Hỗ trợ đọc cột phone khách 1
+R2-03  ĐẠT  u_owner_a  Chủ ví đọc phone của mình
+R2-04  ĐẠT  sp_01      Sau khi đổi 6 số đầu: hỗ trợ vẫn thấy cùng 4 số cuối
+R2-05  ĐẠT  u_owner_a  Sau khi đổi 6 số đầu: chủ ví thấy số mới
+
+Đạt 27/27 ca. Đã ghi C:/btl/out\security_cases_pg_wallet_100k.csv

@@ -1,0 +1,8 @@
+case_id,rq,role_name,description,expected,actual,pass,run_at
+R1-08,RQ1,sp_01,Số hồ sơ hỗ trợ BR01 thấy được,4000,4000,True,2026-11-26 17:10:07
+R1-09,RQ1,kyc_01,Số hồ sơ KYC (ca BR01 + BR02) thấy được,8000,8000,True,2026-11-26 17:10:07
+R1-14,RQ1,kyc_01,UPDATE hợp lệ: khách 6 BR01 -> BR02,1,1,True,2026-11-26 17:10:07
+R1-15,RQ1,kyc_01,UPDATE dòng bị ẩn: khách 3 (BR03) -> BR02,0,0,True,2026-11-26 17:10:07
+R1-16,RQ1,kyc_01,UPDATE đưa khách 6 sang BR03 (ngoài phạm vi) -> update_check chặn,ERROR ORA-28115,ERROR ORA-28115: policy with check option violation,True,2026-11-26 17:10:07
+R1-17,RQ1,wallet,Chi nhánh khách 6 sau các ca UPDATE (giá trị gốc được giữ),BR01,BR01,True,2026-11-26 17:10:07
+R1-18,RQ1,sp_01,Hỗ trợ thử UPDATE branch_id (không có quyền UPDATE),ERROR ORA-41900,"ERROR ORA-41900: missing UPDATE privilege on ""WALLET"".""V_CUSTOMERS_SUPPORT""",True,2026-11-26 17:10:07

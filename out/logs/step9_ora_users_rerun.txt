@@ -1,0 +1,106 @@
+﻿
+Session altered.
+
+
+CON_NAME
+------------------------------
+FREEPDB1
+BEGIN
+*
+ERROR at line 1:
+ORA-01940: cannot drop a user who is currently connected
+ORA-06512: at line 4
+ORA-06512: at line 4
+Help: https://docs.oracle.com/error-help/db/ora-01940/
+
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+CREATE ROLE app_customer
+            *
+ERROR at line 1:
+ORA-01921: role name 'APP_CUSTOMER' conflicts with another user or role name
+Help: https://docs.oracle.com/error-help/db/ora-01921/
+
+
+CREATE ROLE app_support
+            *
+ERROR at line 1:
+ORA-01921: role name 'APP_SUPPORT' conflicts with another user or role name
+Help: https://docs.oracle.com/error-help/db/ora-01921/
+
+
+CREATE ROLE app_kyc
+            *
+ERROR at line 1:
+ORA-01921: role name 'APP_KYC' conflicts with another user or role name
+Help: https://docs.oracle.com/error-help/db/ora-01921/
+
+
+
+User created.
+
+
+User created.
+
+CREATE USER sp_01     IDENTIFIED BY Btl2026
+            *
+ERROR at line 1:
+ORA-01920: user name 'SP_01' conflicts with another user or role name
+Help: https://docs.oracle.com/error-help/db/ora-01920/
+
+
+
+User created.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+GRANTEE
+--------------------------------------------------------------------------------
+GRANTED_ROLE
+--------------------------------------------------------------------------------
+KYC_01
+APP_KYC
+
+SP_01
+APP_SUPPORT
+
+SP_02
+APP_SUPPORT
+
+
+GRANTEE
+--------------------------------------------------------------------------------
+GRANTED_ROLE
+--------------------------------------------------------------------------------
+U_OWNER_A
+APP_CUSTOMER
+
+U_OWNER_B
+APP_CUSTOMER
+
+

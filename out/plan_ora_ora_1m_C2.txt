@@ -1,0 +1,135 @@
+### ora_1m C2 vi 1  SQL_ID=57fhbhzdb2a88 CHILD=0
+SQL_ID  57fhbhzdb2a88, child number 0
+-------------------------------------
+SELECT /*+ gather_plan_statistics */ /* RQ3_ora_1m_C2_W1_001714 */ 
+t.transaction_id, t.occurred_at, t.amount, c.phone_last4 FROM 
+wallet.transactions t JOIN wallet.wallets w              ON w.wallet_id 
+  = t.wallet_id JOIN wallet.v_customers_support c  ON c.customer_id = 
+w.customer_id WHERE t.wallet_id = :w ORDER BY t.occurred_at DESC, 
+t.transaction_id DESC FETCH FIRST 20 ROWS ONLY
+ 
+Plan hash value: 1481948159
+ 
+---------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                   | Name              | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+---------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                            |                   |      1 |        |     20 |00:00:00.01 |      45 |
+|*  1 |  COUNT STOPKEY                              |                   |      1 |        |     20 |00:00:00.01 |      45 |
+|   2 |   VIEW                                      |                   |      1 |      1 |     20 |00:00:00.01 |      45 |
+|*  3 |    FILTER                                   |                   |      1 |        |     20 |00:00:00.01 |      45 |
+|   4 |     NESTED LOOPS SEMI                       |                   |      1 |      1 |     20 |00:00:00.01 |      40 |
+|   5 |      NESTED LOOPS                           |                   |      1 |      2 |     20 |00:00:00.01 |      38 |
+|   6 |       NESTED LOOPS                          |                   |      1 |      1 |      1 |00:00:00.01 |       6 |
+|   7 |        TABLE ACCESS BY INDEX ROWID          | WALLETS           |      1 |      1 |      1 |00:00:00.01 |       3 |
+|*  8 |         INDEX UNIQUE SCAN                   | SYS_C008912       |      1 |      1 |      1 |00:00:00.01 |       2 |
+|   9 |        TABLE ACCESS BY INDEX ROWID          | CUSTOMERS         |      1 |      1 |      1 |00:00:00.01 |       3 |
+|* 10 |         INDEX UNIQUE SCAN                   | SYS_C008906       |      1 |      1 |      1 |00:00:00.01 |       2 |
+|  11 |       TABLE ACCESS BY INDEX ROWID           | TRANSACTIONS      |      1 |      2 |     20 |00:00:00.01 |      32 |
+|* 12 |        INDEX RANGE SCAN                     | IX_TX_WALLET_TIME |      1 |      2 |     20 |00:00:00.01 |      12 |
+|  13 |         NESTED LOOPS                        |                   |      1 |      1 |      1 |00:00:00.01 |       8 |
+|  14 |          NESTED LOOPS                       |                   |      1 |      1 |      1 |00:00:00.01 |       6 |
+|  15 |           TABLE ACCESS BY INDEX ROWID       | WALLETS           |      1 |      1 |      1 |00:00:00.01 |       3 |
+|* 16 |            INDEX UNIQUE SCAN                | SYS_C008912       |      1 |      1 |      1 |00:00:00.01 |       2 |
+|  17 |           TABLE ACCESS BY INDEX ROWID       | CUSTOMERS         |      1 |      1 |      1 |00:00:00.01 |       3 |
+|* 18 |            INDEX UNIQUE SCAN                | SYS_C008906       |      1 |      1 |      1 |00:00:00.01 |       2 |
+|* 19 |          TABLE ACCESS BY INDEX ROWID BATCHED| SHIFT_ASSIGNMENTS |      1 |      1 |      1 |00:00:00.01 |       2 |
+|* 20 |           INDEX RANGE SCAN                  | IX_SHIFT_STAFF    |      1 |      1 |      1 |00:00:00.01 |       1 |
+|* 21 |      TABLE ACCESS BY INDEX ROWID            | SHIFT_ASSIGNMENTS |      1 |      1 |      1 |00:00:00.01 |       2 |
+|* 22 |       INDEX RANGE SCAN                      | IX_SHIFT_STAFF    |      1 |      1 |      1 |00:00:00.01 |       1 |
+|  23 |     NESTED LOOPS                            |                   |      1 |      1 |      1 |00:00:00.01 |       5 |
+|  24 |      TABLE ACCESS BY INDEX ROWID            | CUSTOMERS         |      1 |      1 |      1 |00:00:00.01 |       3 |
+|* 25 |       INDEX UNIQUE SCAN                     | SYS_C008906       |      1 |      1 |      1 |00:00:00.01 |       2 |
+|* 26 |      TABLE ACCESS BY INDEX ROWID BATCHED    | SHIFT_ASSIGNMENTS |      1 |      1 |      1 |00:00:00.01 |       2 |
+|* 27 |       INDEX RANGE SCAN                      | IX_SHIFT_STAFF    |      1 |      1 |      1 |00:00:00.01 |       1 |
+---------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter(ROWNUM<=20)
+   3 - filter( IS NOT NULL)
+   8 - access("WALLET_ID"=:W)
+  10 - access("CUSTOMER_ID"="CUSTOMER_ID")
+  12 - access("WALLET_ID"=:W)
+       filter( IS NOT NULL)
+  16 - access("WALLET_ID"=:B1)
+  18 - access("CUSTOMER_ID"="CUSTOMER_ID")
+  19 - filter(("S"."SHIFT_START"<=SYS_EXTRACT_UTC(SYSTIMESTAMP(6)) AND 
+              "S"."SHIFT_END">SYS_EXTRACT_UTC(SYSTIMESTAMP(6))))
+  20 - access("S"."STAFF_ROLE"=SYS_CONTEXT('WALLET_CTX','USER_NAME') AND "BRANCH_ID"="S"."BRANCH_ID")
+  21 - filter(("S"."SHIFT_START"<=SYS_EXTRACT_UTC(SYSTIMESTAMP(6)) AND 
+              "S"."SHIFT_END">SYS_EXTRACT_UTC(SYSTIMESTAMP(6))))
+  22 - access("S"."STAFF_ROLE"=SYS_CONTEXT('WALLET_CTX','USER_NAME') AND "BRANCH_ID"="S"."BRANCH_ID")
+  25 - access("CUSTOMER_ID"=:B1)
+  26 - filter(("S"."SHIFT_START"<=SYS_EXTRACT_UTC(SYSTIMESTAMP(6)) AND 
+              "S"."SHIFT_END">SYS_EXTRACT_UTC(SYSTIMESTAMP(6))))
+  27 - access("S"."STAFF_ROLE"=SYS_CONTEXT('WALLET_CTX','USER_NAME') AND "BRANCH_ID"="S"."BRANCH_ID")
+ 
+
+### ora_1m C2 vi 20001  SQL_ID=9zxp4f0nns2vp CHILD=0
+SQL_ID  9zxp4f0nns2vp, child number 0
+-------------------------------------
+SELECT /*+ gather_plan_statistics */ /* RQ3_ora_1m_C2_W20001_001714 */ 
+t.transaction_id, t.occurred_at, t.amount, c.phone_last4 FROM 
+wallet.transactions t JOIN wallet.wallets w              ON w.wallet_id 
+  = t.wallet_id JOIN wallet.v_customers_support c  ON c.customer_id = 
+w.customer_id WHERE t.wallet_id = :w ORDER BY t.occurred_at DESC, 
+t.transaction_id DESC FETCH FIRST 20 ROWS ONLY
+ 
+Plan hash value: 1481948159
+ 
+---------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                   | Name              | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+---------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                            |                   |      1 |        |     17 |00:00:00.01 |      42 |
+|*  1 |  COUNT STOPKEY                              |                   |      1 |        |     17 |00:00:00.01 |      42 |
+|   2 |   VIEW                                      |                   |      1 |      1 |     17 |00:00:00.01 |      42 |
+|*  3 |    FILTER                                   |                   |      1 |        |     17 |00:00:00.01 |      42 |
+|   4 |     NESTED LOOPS SEMI                       |                   |      1 |      1 |     17 |00:00:00.01 |      37 |
+|   5 |      NESTED LOOPS                           |                   |      1 |      2 |     17 |00:00:00.01 |      35 |
+|   6 |       NESTED LOOPS                          |                   |      1 |      1 |      1 |00:00:00.01 |       6 |
+|   7 |        TABLE ACCESS BY INDEX ROWID          | WALLETS           |      1 |      1 |      1 |00:00:00.01 |       3 |
+|*  8 |         INDEX UNIQUE SCAN                   | SYS_C008912       |      1 |      1 |      1 |00:00:00.01 |       2 |
+|   9 |        TABLE ACCESS BY INDEX ROWID          | CUSTOMERS         |      1 |      1 |      1 |00:00:00.01 |       3 |
+|* 10 |         INDEX UNIQUE SCAN                   | SYS_C008906       |      1 |      1 |      1 |00:00:00.01 |       2 |
+|  11 |       TABLE ACCESS BY INDEX ROWID           | TRANSACTIONS      |      1 |      2 |     17 |00:00:00.01 |      29 |
+|* 12 |        INDEX RANGE SCAN                     | IX_TX_WALLET_TIME |      1 |      2 |     17 |00:00:00.01 |      12 |
+|  13 |         NESTED LOOPS                        |                   |      1 |      1 |      1 |00:00:00.01 |       8 |
+|  14 |          NESTED LOOPS                       |                   |      1 |      1 |      1 |00:00:00.01 |       6 |
+|  15 |           TABLE ACCESS BY INDEX ROWID       | WALLETS           |      1 |      1 |      1 |00:00:00.01 |       3 |
+|* 16 |            INDEX UNIQUE SCAN                | SYS_C008912       |      1 |      1 |      1 |00:00:00.01 |       2 |
+|  17 |           TABLE ACCESS BY INDEX ROWID       | CUSTOMERS         |      1 |      1 |      1 |00:00:00.01 |       3 |
+|* 18 |            INDEX UNIQUE SCAN                | SYS_C008906       |      1 |      1 |      1 |00:00:00.01 |       2 |
+|* 19 |          TABLE ACCESS BY INDEX ROWID BATCHED| SHIFT_ASSIGNMENTS |      1 |      1 |      1 |00:00:00.01 |       2 |
+|* 20 |           INDEX RANGE SCAN                  | IX_SHIFT_STAFF    |      1 |      1 |      1 |00:00:00.01 |       1 |
+|* 21 |      TABLE ACCESS BY INDEX ROWID            | SHIFT_ASSIGNMENTS |      1 |      1 |      1 |00:00:00.01 |       2 |
+|* 22 |       INDEX RANGE SCAN                      | IX_SHIFT_STAFF    |      1 |      1 |      1 |00:00:00.01 |       1 |
+|  23 |     NESTED LOOPS                            |                   |      1 |      1 |      1 |00:00:00.01 |       5 |
+|  24 |      TABLE ACCESS BY INDEX ROWID            | CUSTOMERS         |      1 |      1 |      1 |00:00:00.01 |       3 |
+|* 25 |       INDEX UNIQUE SCAN                     | SYS_C008906       |      1 |      1 |      1 |00:00:00.01 |       2 |
+|* 26 |      TABLE ACCESS BY INDEX ROWID BATCHED    | SHIFT_ASSIGNMENTS |      1 |      1 |      1 |00:00:00.01 |       2 |
+|* 27 |       INDEX RANGE SCAN                      | IX_SHIFT_STAFF    |      1 |      1 |      1 |00:00:00.01 |       1 |
+---------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter(ROWNUM<=20)
+   3 - filter( IS NOT NULL)
+   8 - access("WALLET_ID"=:W)
+  10 - access("CUSTOMER_ID"="CUSTOMER_ID")
+  12 - access("WALLET_ID"=:W)
+       filter( IS NOT NULL)
+  16 - access("WALLET_ID"=:B1)
+  18 - access("CUSTOMER_ID"="CUSTOMER_ID")
+  19 - filter(("S"."SHIFT_START"<=SYS_EXTRACT_UTC(SYSTIMESTAMP(6)) AND 
+              "S"."SHIFT_END">SYS_EXTRACT_UTC(SYSTIMESTAMP(6))))
+  20 - access("S"."STAFF_ROLE"=SYS_CONTEXT('WALLET_CTX','USER_NAME') AND "BRANCH_ID"="S"."BRANCH_ID")
+  21 - filter(("S"."SHIFT_START"<=SYS_EXTRACT_UTC(SYSTIMESTAMP(6)) AND 
+              "S"."SHIFT_END">SYS_EXTRACT_UTC(SYSTIMESTAMP(6))))
+  22 - access("S"."STAFF_ROLE"=SYS_CONTEXT('WALLET_CTX','USER_NAME') AND "BRANCH_ID"="S"."BRANCH_ID")
+  25 - access("CUSTOMER_ID"=:B1)
+  26 - filter(("S"."SHIFT_START"<=SYS_EXTRACT_UTC(SYSTIMESTAMP(6)) AND 
+              "S"."SHIFT_END">SYS_EXTRACT_UTC(SYSTIMESTAMP(6))))
+  27 - access("S"."STAFF_ROLE"=SYS_CONTEXT('WALLET_CTX','USER_NAME') AND "BRANCH_ID"="S"."BRANCH_ID")
+ 

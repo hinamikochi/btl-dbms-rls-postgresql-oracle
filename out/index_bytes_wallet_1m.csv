@@ -1,0 +1,8 @@
+db,config,index,bytes,MiB
+wallet_1m,C0,wallet.ix_tx_wallet,9936896,9.48
+wallet_1m,C0,wallet.transactions_pkey,22487040,21.45
+wallet_1m,C1,wallet.ix_tx_wallet,10240000,9.77
+wallet_1m,C1,wallet.transactions_pkey,22708224,21.66
+wallet_1m,C2,wallet.ix_tx_wallet,10297344,9.82
+wallet_1m,C2,wallet.ix_tx_wallet_time,40583168,38.70
+wallet_1m,C2,wallet.transactions_pkey,22708224,21.66

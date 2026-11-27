@@ -1,0 +1,59 @@
+Nhóm nhiều GD: [Decimal('1'), Decimal('6'), Decimal('11'), Decimal('16')]
+Nhóm ít GD:    [Decimal('21'), Decimal('26'), Decimal('31'), Decimal('36'), Decimal('41'), Decimal('46'), Decimal('51'), Decimal('56'), Decimal('61'), Decimal('66'), Decimal('71'), Decimal('76'), Decimal('81'), Decimal('86'), Decimal('91'), Decimal('96'), Decimal('101'), Decimal('106'), Decimal('111'), Decimal('116')]
+lượt 1 C0 nhieu: p95 =   24.759 ms  (n=100)
+lượt 1 C0 it   : p95 =    0.833 ms  (n=100)
+lượt 1 C1 nhieu: p95 =   37.076 ms  (n=100)
+lượt 1 C1 it   : p95 =    0.942 ms  (n=100)
+lượt 1 C2 nhieu: p95 =    0.264 ms  (n=100)
+lượt 1 C2 it   : p95 =    0.242 ms  (n=100)
+lượt 2 C1 nhieu: p95 =   34.283 ms  (n=100)
+lượt 2 C1 it   : p95 =    1.066 ms  (n=100)
+lượt 2 C2 nhieu: p95 =    0.666 ms  (n=100)
+lượt 2 C2 it   : p95 =    0.769 ms  (n=100)
+lượt 2 C0 nhieu: p95 =   31.938 ms  (n=100)
+lượt 2 C0 it   : p95 =    0.924 ms  (n=100)
+lượt 3 C2 nhieu: p95 =    0.508 ms  (n=100)
+lượt 3 C2 it   : p95 =    0.471 ms  (n=100)
+lượt 3 C0 nhieu: p95 =   28.925 ms  (n=100)
+lượt 3 C0 it   : p95 =    0.790 ms  (n=100)
+lượt 3 C1 nhieu: p95 =   34.232 ms  (n=100)
+lượt 3 C1 it   : p95 =    1.145 ms  (n=100)
+lượt 4 C0 nhieu: p95 =   25.669 ms  (n=100)
+lượt 4 C0 it   : p95 =    0.706 ms  (n=100)
+lượt 4 C1 nhieu: p95 =   34.465 ms  (n=100)
+lượt 4 C1 it   : p95 =    0.797 ms  (n=100)
+lượt 4 C2 nhieu: p95 =    0.312 ms  (n=100)
+lượt 4 C2 it   : p95 =    0.321 ms  (n=100)
+lượt 5 C1 nhieu: p95 =   36.335 ms  (n=100)
+lượt 5 C1 it   : p95 =    0.991 ms  (n=100)
+lượt 5 C2 nhieu: p95 =    0.266 ms  (n=100)
+lượt 5 C2 it   : p95 =    0.270 ms  (n=100)
+lượt 5 C0 nhieu: p95 =   30.620 ms  (n=100)
+lượt 5 C0 it   : p95 =    0.922 ms  (n=100)
+
+Trung vị p95 theo cấu hình (ms):
+  C0 nhieu: 28.9247  [min 24.7590, max 31.9379]
+  C0 it   : 0.8327  [min 0.7057, max 0.9243]
+  C1 nhieu: 34.4651  [min 34.2323, max 37.0764]
+  C1 it   : 0.9911  [min 0.7972, max 1.1455]
+  C2 nhieu: 0.3120  [min 0.2643, max 0.6658]
+  C2 it   : 0.3209  [min 0.2416, max 0.7694]
+
+Số ví có kết quả khác nhau giữa các cấu hình: 0
+ghi C0 lần 1: 194.0 ms / 10000 dòng
+ghi C0 lần 2: 278.6 ms / 10000 dòng
+ghi C0 lần 3: 174.5 ms / 10000 dòng
+ghi C0 lần 4: 166.1 ms / 10000 dòng
+ghi C0 lần 5: 169.7 ms / 10000 dòng
+ghi C1 lần 1: 171.7 ms / 10000 dòng
+ghi C1 lần 2: 268.9 ms / 10000 dòng
+ghi C1 lần 3: 170.8 ms / 10000 dòng
+ghi C1 lần 4: 200.5 ms / 10000 dòng
+ghi C1 lần 5: 262.7 ms / 10000 dòng
+ghi C2 lần 1: 1003.1 ms / 10000 dòng
+ghi C2 lần 2: 305.6 ms / 10000 dòng
+ghi C2 lần 3: 246.0 ms / 10000 dòng
+ghi C2 lần 4: 269.5 ms / 10000 dòng
+ghi C2 lần 5: 317.2 ms / 10000 dòng
+
+Xong lúc 2026-11-26 17:18:26 UTC. CSV nằm trong C:/btl/out

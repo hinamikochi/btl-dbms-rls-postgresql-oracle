@@ -1,0 +1,8 @@
+case_id,noi_dung,postgresql_ket_qua,postgresql,oracle_ket_qua,oracle
+R1-08,Số hồ sơ hỗ trợ BR01 thấy được,4000,ĐẠT,4000,ĐẠT
+R1-09,Số hồ sơ KYC (ca BR01 + BR02) thấy được,8000,ĐẠT,8000,ĐẠT
+R1-14,UPDATE hợp lệ: khách 6 BR01 -> BR02,1,ĐẠT,1,ĐẠT
+R1-15,UPDATE dòng bị ẩn: khách 3 (BR03) -> BR02,0,ĐẠT,0,ĐẠT
+R1-16,UPDATE đưa khách 6 sang BR03 (ngoài phạm vi) -> WITH CHECK chặn,ERROR 42501: new row violates row-level security policy for ,ĐẠT,ERROR ORA-28115: policy with check option violation,ĐẠT
+R1-17,Chi nhánh khách 6 sau các ca UPDATE (giá trị gốc được giữ),BR01,ĐẠT,BR01,ĐẠT
+R1-18,Hỗ trợ thử UPDATE branch_id (không có quyền UPDATE),ERROR 42501: permission denied for table customers,ĐẠT,"ERROR ORA-41900: missing UPDATE privilege on ""WALLET"".""V_CUS",ĐẠT

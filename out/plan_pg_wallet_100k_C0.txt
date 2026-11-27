@@ -1,0 +1,77 @@
+### wallet_100k C0  phiên đăng nhập: sp_01  lúc 2026-11-26 16:13:35 UTC
+
+### vi 1 (nhieu giao dich)
+Limit  (cost=40.14..40.15 rows=5 width=27) (actual time=0.567..0.569 rows=20.00 loops=1)
+  Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+  Buffers: shared hit=1007
+  ->  Sort  (cost=40.14..40.15 rows=5 width=27) (actual time=0.566..0.568 rows=20.00 loops=1)
+        Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+        Sort Key: t.occurred_at DESC, t.transaction_id DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=1007
+        ->  Nested Loop  (cost=4.91..40.08 rows=5 width=27) (actual time=0.190..0.488 rows=1000.00 loops=1)
+              Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+              Buffers: shared hit=1007
+              ->  Nested Loop  (cost=0.57..16.61 rows=1 width=13) (actual time=0.010..0.010 rows=1.00 loops=1)
+                    Output: w.wallet_id, c.phone_last4
+                    Inner Unique: true
+                    Buffers: shared hit=6
+                    ->  Index Scan using wallets_pkey on wallet.wallets w  (cost=0.29..8.30 rows=1 width=16) (actual time=0.006..0.007 rows=1.00 loops=1)
+                          Output: w.wallet_id, w.customer_id, w.currency, w.opened_at
+                          Index Cond: (w.wallet_id = $1)
+                          Index Searches: 1
+                          Buffers: shared hit=3
+                    ->  Index Scan using customers_pkey on wallet.customers c  (cost=0.29..8.30 rows=1 width=13) (actual time=0.003..0.003 rows=1.00 loops=1)
+                          Output: c.customer_id, c.full_name, c.branch_id, c.owner_role, c.phone, c.phone_last4, c.created_at
+                          Index Cond: (c.customer_id = w.customer_id)
+                          Index Searches: 1
+                          Buffers: shared hit=3
+              ->  Bitmap Heap Scan on wallet.transactions t  (cost=4.33..23.42 rows=5 width=30) (actual time=0.179..0.408 rows=1000.00 loops=1)
+                    Output: t.transaction_id, t.wallet_id, t.occurred_at, t.amount, t.tx_type, t.meta
+                    Recheck Cond: (t.wallet_id = $1)
+                    Heap Blocks: exact=999
+                    Buffers: shared hit=1001
+                    ->  Bitmap Index Scan on ix_tx_wallet  (cost=0.00..4.33 rows=5 width=0) (actual time=0.105..0.105 rows=1002.00 loops=1)
+                          Index Cond: (t.wallet_id = $1)
+                          Index Searches: 1
+                          Buffers: shared hit=2
+Planning Time: 0.007 ms
+Execution Time: 0.609 ms
+
+### vi 20001 (it giao dich)
+Limit  (cost=40.14..40.15 rows=5 width=27) (actual time=0.012..0.013 rows=1.00 loops=1)
+  Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+  Buffers: shared hit=10
+  ->  Sort  (cost=40.14..40.15 rows=5 width=27) (actual time=0.012..0.012 rows=1.00 loops=1)
+        Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+        Sort Key: t.occurred_at DESC, t.transaction_id DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=10
+        ->  Nested Loop  (cost=4.91..40.08 rows=5 width=27) (actual time=0.010..0.011 rows=1.00 loops=1)
+              Output: t.transaction_id, t.occurred_at, t.amount, c.phone_last4
+              Buffers: shared hit=10
+              ->  Nested Loop  (cost=0.57..16.61 rows=1 width=13) (actual time=0.004..0.004 rows=1.00 loops=1)
+                    Output: w.wallet_id, c.phone_last4
+                    Inner Unique: true
+                    Buffers: shared hit=6
+                    ->  Index Scan using wallets_pkey on wallet.wallets w  (cost=0.29..8.30 rows=1 width=16) (actual time=0.002..0.002 rows=1.00 loops=1)
+                          Output: w.wallet_id, w.customer_id, w.currency, w.opened_at
+                          Index Cond: (w.wallet_id = $1)
+                          Index Searches: 1
+                          Buffers: shared hit=3
+                    ->  Index Scan using customers_pkey on wallet.customers c  (cost=0.29..8.30 rows=1 width=13) (actual time=0.001..0.001 rows=1.00 loops=1)
+                          Output: c.customer_id, c.full_name, c.branch_id, c.owner_role, c.phone, c.phone_last4, c.created_at
+                          Index Cond: (c.customer_id = w.customer_id)
+                          Index Searches: 1
+                          Buffers: shared hit=3
+              ->  Bitmap Heap Scan on wallet.transactions t  (cost=4.33..23.42 rows=5 width=30) (actual time=0.006..0.006 rows=1.00 loops=1)
+                    Output: t.transaction_id, t.wallet_id, t.occurred_at, t.amount, t.tx_type, t.meta
+                    Recheck Cond: (t.wallet_id = $1)
+                    Heap Blocks: exact=2
+                    Buffers: shared hit=4
+                    ->  Bitmap Index Scan on ix_tx_wallet  (cost=0.00..4.33 rows=5 width=0) (actual time=0.001..0.001 rows=2.00 loops=1)
+                          Index Cond: (t.wallet_id = $1)
+                          Index Searches: 1
+                          Buffers: shared hit=2
+Planning Time: 0.004 ms
+Execution Time: 0.023 ms

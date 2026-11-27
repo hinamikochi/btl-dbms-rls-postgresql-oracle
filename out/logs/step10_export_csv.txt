@@ -1,0 +1,8 @@
+﻿SET
+COPY 5
+COPY 20000
+COPY 25000
+COPY 1000000
+COPY 3
+Đã xuất 5 tệp export_ wallet_1m _*.csv vào C:/btl/out
+Ca làm việc không xuất: Oracle tự tạo theo cùng quy tắc (1 ngày trước -> 30 ngày sau).

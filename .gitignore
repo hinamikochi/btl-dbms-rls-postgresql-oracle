@@ -1,0 +1,15 @@
+# Dữ liệu xuất từ PostgreSQL để nạp sang Oracle: sinh lại được bằng sql/06_export_csv.sql
+# (export_wallet_1m_transactions.csv ~79 MB)
+out/export_*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.log
+
+# Windows
+Thumbs.db
+desktop.ini

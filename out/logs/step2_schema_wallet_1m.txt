@@ -1,0 +1,34 @@
+﻿DROP SCHEMA
+psql.exe : psql:C:/btl/sql/01_schema.sql:8: NOTICE:  schema "wallet" does not exist, skipping
+At line:1 char:438
++ ... \psql.exe"; & $psql -U postgres -d wallet_1m -v ON_ERROR_STOP=1 -f C: ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:C:/btl/sql...exist, skipping:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+DROP SCHEMA
+psql:C:/btl/sql/01_schema.sql:9: NOTICE:  schema "lab" does not exist, skipping
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+Đã tạo lược đồ. Các bảng:
+                List of tables
+ Schema |       Name        | Type  |  Owner   
+--------+-------------------+-------+----------
+ wallet | branches          | table | postgres
+ wallet | customers         | table | postgres
+ wallet | shift_assignments | table | postgres
+ wallet | staff             | table | postgres
+ wallet | transactions      | table | postgres
+ wallet | wallets           | table | postgres
+(6 rows)
+

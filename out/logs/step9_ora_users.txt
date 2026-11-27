@@ -1,0 +1,84 @@
+﻿
+Session altered.
+
+
+CON_NAME
+------------------------------
+FREEPDB1
+
+PL/SQL procedure successfully completed.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Role created.
+
+
+Role created.
+
+
+Role created.
+
+
+User created.
+
+
+User created.
+
+
+User created.
+
+
+User created.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+GRANTEE
+--------------------------------------------------------------------------------
+GRANTED_ROLE
+--------------------------------------------------------------------------------
+KYC_01
+APP_KYC
+
+SP_01
+APP_SUPPORT
+
+SP_02
+APP_SUPPORT
+
+
+GRANTEE
+--------------------------------------------------------------------------------
+GRANTED_ROLE
+--------------------------------------------------------------------------------
+U_OWNER_A
+APP_CUSTOMER
+
+U_OWNER_B
+APP_CUSTOMER
+
+
