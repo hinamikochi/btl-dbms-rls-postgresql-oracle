@@ -1,8 +1,7 @@
 -- =====================================================================
 -- 03_security_policies.sql
--- Chạy bằng postgres trong từng CSDL, SAU 02_load_data.sql.
 -- Cấp đặc quyền và tạo chính sách RLS. Kết thúc ở trạng thái C1.
--- Bảng thuộc sở hữu postgres (siêu người dùng, luôn bỏ qua RLS); các tài khoản
+-- Bảng thuộc sở hữu postgres (superuser, luôn bỏ qua RLS); các tài khoản
 -- thử nghiệm không sở hữu bảng, không phải superuser nên luôn chịu chính sách.
 -- Mọi kết luận về RLS lấy từ phiên đăng nhập bằng các tài khoản thử, KHÔNG lấy từ postgres.
 -- =====================================================================
@@ -30,7 +29,7 @@ GRANT SELECT (customer_id, full_name, branch_id, phone_last4)
 GRANT SELECT ON wallet.shift_assignments TO app_support, app_kyc;
 
 -- ---------- Lớp 2: chính sách bảo mật mức dòng ----------
--- Xóa chính sách cũ (nếu chạy lại script)
+-- Xóa chính sách cũ nếu chạy lại script
 DROP POLICY IF EXISTS sa_self        ON wallet.shift_assignments;
 DROP POLICY IF EXISTS c_owner_select ON wallet.customers;
 DROP POLICY IF EXISTS c_staff_select ON wallet.customers;
@@ -77,8 +76,7 @@ CREATE POLICY c_kyc_update ON wallet.customers
       AND s.branch_id  = customers.branch_id
       AND s.shift_start <= now() AND now() < s.shift_end));
 
--- Ví và giao dịch "kế thừa" phạm vi: truy vấn con bên trong chính sách cũng
--- chịu RLS của bảng nó đọc, nên ví chỉ hiện khi hồ sơ chủ ví được phép thấy,
+-- Ví và giao dịch "kế thừa" phạm vi: truy vấn con bên trong chính sách cũng chịu RLS của bảng nó đọc, nên ví chỉ hiện khi hồ sơ chủ ví được phép thấy,
 -- và giao dịch chỉ hiện khi ví được phép thấy.
 CREATE POLICY w_visible ON wallet.wallets
   FOR SELECT TO app_customer, app_support, app_kyc
@@ -90,14 +88,14 @@ CREATE POLICY t_visible ON wallet.transactions
   USING (EXISTS (SELECT 1 FROM wallet.wallets w
                  WHERE w.wallet_id = transactions.wallet_id));
 
--- Chủ ví chỉ được TẠO giao dịch trên ví mà mình được thấy (ví của mình).
+-- Chủ ví chỉ được tạo giao dịch trên ví mà mình được thấy (ví của mình).
 -- Truy vấn con đọc wallets nên chịu chính sách w_visible.
 CREATE POLICY t_owner_insert ON wallet.transactions
   FOR INSERT TO app_customer
   WITH CHECK (EXISTS (SELECT 1 FROM wallet.wallets w
                       WHERE w.wallet_id = transactions.wallet_id));
 
--- ---------- Kiểm tra (chụp làm minh chứng cho 5.1) ----------
+-- ---------- Kiểm tra (minh chứng cho 5.1) ----------
 \echo '--- Bảng bật RLS'
 SELECT c.relname, c.relrowsecurity, c.relforcerowsecurity
 FROM pg_class c
