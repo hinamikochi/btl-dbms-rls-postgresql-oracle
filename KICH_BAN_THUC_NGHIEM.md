@@ -1,6 +1,5 @@
 # Kịch bản thực nghiệm Phần II: RLS và chi phí truy vấn trên PostgreSQL 18, đối chứng Oracle 26ai Free
 
-Bản này để **đọc trước**, chưa đưa vào báo cáo. Bản đã sửa theo nhận xét của giảng viên:
 
 | Nhận xét | Đã sửa trong kịch bản |
 | --- | --- |
