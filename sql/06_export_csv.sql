@@ -3,7 +3,6 @@
 -- Xuất bộ dữ liệu PostgreSQL ra CSV để nạp NGUYÊN VẸN sang Oracle (mục 3.3, 6.1).
 -- Chạy bằng postgres trong từng CSDL. Đặt trước:  \set outdir 'C:/btl/out'
 -- Thời điểm xuất ở dạng UTC 'YYYY-MM-DD HH24:MI:SS'; phone_last4 không xuất
--- (Oracle tự tính trong khung nhìn).
 -- =====================================================================
 
 \if :{?outdir}
@@ -41,4 +40,4 @@ COPY (SELECT staff_role, full_name, staff_type FROM wallet.staff ORDER BY staff_
   TO STDOUT WITH (FORMAT csv, HEADER) \g :f
 
 \echo 'Đã xuất 5 tệp export_' :db '_*.csv vào' :outdir
-\echo 'Ca làm việc không xuất: Oracle tự tạo theo cùng quy tắc (1 ngày trước -> 30 ngày sau).'
+\echo 'Ca làm việc không xuất: Oracle tự tạo theo cùng quy tắc (1 ngày trước => 30 ngày sau).'
