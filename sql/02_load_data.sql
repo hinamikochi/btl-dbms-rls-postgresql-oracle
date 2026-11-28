@@ -1,18 +1,16 @@
 -- =====================================================================
 -- 02_load_data.sql
--- Chạy bằng postgres trong từng CSDL, SAU 01_schema.sql.
 -- Trước khi chạy, đặt quy mô:
 --   trong wallet_100k:  \set n_tx 100000
 --   trong wallet_1m:    \set n_tx 1000000
--- Dữ liệu sinh tất định bằng hashtextextended(..., 42): cùng n_tx thì
--- mọi máy cho ra đúng cùng một bộ dữ liệu (42 là "hạt giống").
+-- Dữ liệu sinh tất định bằng hashtextextended
 -- =====================================================================
 
 \if :{?n_tx}
 \else
   \set n_tx 100000
 \endif
-\echo 'Quy mô giao dịch:' :n_tx
+\echo 'Qui mo giao dich:' :n_tx
 
 -- Hàm băm tất định trả về số nguyên không âm
 CREATE OR REPLACE FUNCTION lab.h(p text) RETURNS bigint
@@ -26,7 +24,7 @@ INSERT INTO wallet.branches VALUES
   ('BR01','Chi nhanh 01'), ('BR02','Chi nhanh 02'), ('BR03','Chi nhanh 03'),
   ('BR04','Chi nhanh 04'), ('BR05','Chi nhanh 05');
 
--- 20.000 khách hàng, chia đều 5 chi nhánh: khách i thuộc BR0{1 + (i-1) mod 5}
+-- 20.000 khách hàng, 5 chi nhánh: khách i thuộc BR0{1 + (i-1) mod 5}
 INSERT INTO wallet.customers (customer_id, full_name, branch_id, phone, created_at)
 SELECT i,
        'Khach hang ' || i,
@@ -48,8 +46,8 @@ SELECT w,
 FROM generate_series(1, 25000) AS w;
 
 -- Giao dịch:
---   20% giao dịch dồn vào 20 ví "nhiều giao dịch" (ví 1..20, mỗi ví 1%)
---   80% còn lại rải đều theo hàm băm lên ví 21..25000 ("ví ít giao dịch")
+--   20% giao dịch dồn vào 20 ví = nhiều giao dịch (ví 1..20, mỗi ví 1%)
+--   80% còn lại rải đều theo hàm hash lên ví 21..25000 (= ví ít giao dịch)
 --   thời điểm rải trong 300 ngày kể từ 01/01/2026, làm tròn đến giây
 INSERT INTO wallet.transactions (transaction_id, wallet_id, occurred_at, amount, tx_type, meta)
 SELECT i,
@@ -63,7 +61,7 @@ FROM generate_series(1, :n_tx) AS i;
 
 -- Tạo giao dịch trùng thời điểm ở ranh giới 20 dòng của ví 1:
 -- các giao dịch xếp hạng 19..22 (mới nhất trước) cùng mang thời điểm của hạng 19.
--- Khi đó thứ tự chỉ còn phân định bằng transaction_id DESC.
+-- Thứ tự chỉ còn phân định bằng transaction_id DESC.
 WITH r AS (
   SELECT transaction_id, occurred_at,
          row_number() OVER (ORDER BY occurred_at DESC, transaction_id DESC) AS rn
@@ -92,7 +90,7 @@ VALUES
 ANALYZE;
 
 -- ===== Kiểm tra sau khi nạp (ghi vào mục 3.3) =====
-\echo '--- Số dòng từng bảng'
+\echo '--- So dong tung bang'
 SELECT 'branches' AS bang, count(*) FROM wallet.branches
 UNION ALL SELECT 'customers', count(*) FROM wallet.customers
 UNION ALL SELECT 'wallets', count(*) FROM wallet.wallets
@@ -100,7 +98,7 @@ UNION ALL SELECT 'transactions', count(*) FROM wallet.transactions
 UNION ALL SELECT 'staff', count(*) FROM wallet.staff
 UNION ALL SELECT 'shift_assignments', count(*) FROM wallet.shift_assignments;
 
-\echo '--- Phân bố số giao dịch theo nhóm ví'
+\echo '--- Phan bo so luong giao dich'
 SELECT CASE WHEN wallet_id <= 20 THEN 'nhieu (vi 1-20)' ELSE 'it (vi 21-25000)' END AS nhom,
        count(DISTINCT wallet_id) AS so_vi,
        count(*)                  AS so_giao_dich,
