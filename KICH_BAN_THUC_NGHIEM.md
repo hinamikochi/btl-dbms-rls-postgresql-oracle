@@ -1,10 +1,8 @@
-# Kịch bản thực nghiệm Phần II: RLS và chi phí truy vấn trên PostgreSQL 18, đối chứng Oracle 26ai Free
-
-Bản này để **đọc trước**, chưa đưa vào báo cáo. Bản đã sửa theo nhận xét của giảng viên:
-
-| Nhận xét | Đã sửa trong kịch bản |
+# Kịch bản demo Phần II: RLS và chi phí truy vấn trên PostgreSQL 18, đối chiếu với Oracle 26ai Free
+Dựa theo nhận xét của giảng viên TS. Nguyễn Thị Cẩm Vân trong buổi làm việc ngày 22/11; nhóm chúng em đã thống nhất nội dung báo cáo như sau:
+| Nhận xét | Script sau khi sửa |
 | --- | --- |
-| 1. Chốt RLS + chi phí truy vấn là trục chính; Oracle chỉ 1–2 kịch bản đối chứng | RQ1 (RLS) và RQ3 (chi phí) là trục chính; RQ2 (số điện thoại, quyền cột) giữ ở mức phụ, 5 ca. C0 → C1 chỉ bật/tắt RLS, quyền cột giữ nguyên ở mọi cấu hình. Oracle còn 2 kịch bản, chỉ ở quy mô 1M |
+| 1. Chốt RLS + chi phí truy vấn là trục chính; Oracle chỉ 1-2 kịch bản | RQ1 (RLS) và RQ3 (chi phí) là trục chính; RQ2 (số điện thoại, quyền cột) là mức phụ, 5 ca kiểm thử. C0 → C1 chỉ bật/tắt RLS, quyền cột giữ nguyên ở mọi cấu hình. Oracle gồm 2 kịch bản, quy mô 1M |
 | 2. Kiểm chứng bằng nhiều tài khoản thật; có SELECT/JOIN và INSERT/UPDATE bị từ chối; không kết luận bằng superuser/chủ bảng | Mọi ca thử, kế hoạch thực thi và phép đo đều chạy trong phiên **đăng nhập thật** bằng `u_owner_a`, `sp_01`, `kyc_01`. Các tài khoản này không phải superuser, không sở hữu bảng. Thêm 3 ca INSERT. Thêm 1 ca **đối chứng** cho thấy superuser bỏ qua RLS |
 | 3. Phải trình diễn được truy vấn, chính sách, ca thử; ba cấu hình phải trả dữ liệu tương đương | Mỗi bước có minh chứng (ảnh, CSV, tệp kế hoạch). Script đo p95 tự kiểm tra cả 24 ví trả kết quả y hệt nhau ở C0, C1, C2; `plans_pg.py` ghi kết quả để so bằng `fc` |
 
