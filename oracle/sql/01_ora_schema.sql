@@ -8,7 +8,7 @@ WHENEVER SQLERROR EXIT SQL.SQLCODE
 --   timestamptz -> TIMESTAMP(6) với quy ước giá trị lưu là giờ UTC,
 --   jsonb -> JSON (kiểu JSON gốc). Không có cột phone_last4 trong bảng:
 --   bốn số cuối được tính trong khung nhìn (03_ora_security.sql).
--- Chỉ mục nền: khóa chính + chỉ mục trên khóa ngoại, giống PostgreSQL.
+-- Chỉ mục nền: khóa chính + chỉ mục trên khóa ngoại.
 -- =====================================================================
 
 DROP TABLE IF EXISTS transactions      CASCADE CONSTRAINTS PURGE;
