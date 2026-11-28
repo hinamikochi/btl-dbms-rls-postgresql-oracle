@@ -1,14 +1,13 @@
 -- =====================================================================
 -- 01_schema.sql
--- Chạy bằng postgres trong TỪNG CSDL (wallet_100k, rồi wallet_1m).
--- Tạo sáu bảng của lược đồ ví điện tử (Hình 3.1) và các chỉ mục nền.
+-- Tạo 6 bảng của lược đồ ví điện tử và các chỉ mục nền.
 -- Chỉ mục nền = khóa chính + chỉ mục trên khóa ngoại; C0 và C1 dùng chung.
 -- =====================================================================
 
 DROP SCHEMA IF EXISTS wallet CASCADE;
 DROP SCHEMA IF EXISTS lab CASCADE;
 CREATE SCHEMA wallet;   -- dữ liệu nghiệp vụ
-CREATE SCHEMA lab;      -- hàm phụ trợ sinh dữ liệu (chỉ quản trị dùng)
+CREATE SCHEMA lab;      -- hàm phụ trợ sinh dữ liệu (chỉ admin dùng)
 
 CREATE TABLE wallet.branches (
   branch_id   text PRIMARY KEY,
@@ -53,10 +52,10 @@ CREATE TABLE wallet.shift_assignments (
   branch_id     text NOT NULL REFERENCES wallet.branches(branch_id),
   shift_start   timestamptz NOT NULL,
   shift_end     timestamptz NOT NULL,
-  CHECK (shift_end > shift_start)                    -- ca là khoảng [đầu, cuối)
+  CHECK (shift_end > shift_start)                    -- giới hạn ca trong khoảng [đầu, cuối)
 );
 
--- Chỉ mục nền trên khóa ngoại
+-- Chỉ mục nền trên Foreign Key
 CREATE INDEX ix_customers_branch  ON wallet.customers (branch_id);
 CREATE INDEX ix_wallets_customer  ON wallet.wallets (customer_id);
 CREATE INDEX ix_tx_wallet         ON wallet.transactions (wallet_id);
