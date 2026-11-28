@@ -1,10 +1,12 @@
 -- =====================================================================
 -- 00_roles_and_databases.sql
--- Chạy MỘT LẦN bằng tài khoản postgres, khi đang kết nối vào CSDL "postgres".
 -- Tạo vai trò (dùng chung cho cả cụm) và hai CSDL thực nghiệm.
 -- =====================================================================
 
 -- Nhóm vai trò (không đăng nhập): mỗi nhóm ứng với một loại người dùng
+-- 3 vai trò nhóm: app_customer, app_support, app_kyc
+-- 5 account: u_owner_a, u_owner_b, sp_01, sp_02, kyc_01
+-- 2 CSDL: wallet_100k, wallet_1m
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_customer') THEN
@@ -18,7 +20,7 @@ BEGIN
   END IF;
 END $$;
 
--- Tài khoản đăng nhập dùng trong thực nghiệm (đổi mật khẩu nếu muốn)
+-- Tài khoản đăng nhập dùng trong thực nghiệm, mật khẩu: Btl@2026
 DO $$
 DECLARE
   r record;
@@ -37,8 +39,8 @@ BEGIN
   END LOOP;
 END $$;
 
--- Hai CSDL cho hai quy mô dữ liệu. CREATE DATABASE không chạy được trong DO,
--- nên nếu CSDL đã tồn tại thì bỏ qua lỗi "already exists".
+-- Tạo hai CSDL cho hai quy mô dữ liệu. CREATE DATABASE không chạy được trong DO,
+-- nếu CSDL đã tồn tại thì bỏ qua lỗi "already exists".
 CREATE DATABASE wallet_100k;
 CREATE DATABASE wallet_1m;
 
@@ -46,7 +48,7 @@ CREATE DATABASE wallet_1m;
 ALTER DATABASE wallet_100k SET timezone = 'UTC';
 ALTER DATABASE wallet_1m   SET timezone = 'UTC';
 
--- Kiểm tra
+-- Check
 SELECT r.rolname, r.rolcanlogin,
        array_agg(g.rolname) FILTER (WHERE g.rolname IS NOT NULL) AS member_of
 FROM pg_roles r
