@@ -1,11 +1,11 @@
 -- =====================================================================
 -- 00_ora_users.sql
--- Chạy MỘT LẦN bằng SYS trong PDB FREEPDB1. Trên Windows, mở Command Prompt:
+-- Chạy MỘT LẦN bằng SYS trong PDB FREEPDB1:
 --   sqlplus / as sysdba
 --   SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
 --   SQL> @C:/btl/oracle/sql/00_ora_users.sql
 -- Tạo chủ sở hữu dữ liệu WALLET, ba vai trò và năm tài khoản thử
--- (cùng tên với bên PostgreSQL). Mật khẩu chung: Btl2026
+-- Mật khẩu chung: Btl2026
 -- =====================================================================
 
 SHOW CON_NAME
@@ -31,12 +31,12 @@ GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE PROCEDURE, CREATE SEQUEN
 GRANT EXECUTE ON sys.dbms_rls     TO wallet;
 GRANT EXECUTE ON sys.dbms_session TO wallet;
 
--- Ba vai trò ứng với ba loại người dùng
+-- Ba vai trò ~ ba loại người dùng
 CREATE ROLE app_customer;
 CREATE ROLE app_support;
 CREATE ROLE app_kyc;
 
--- Năm tài khoản thử
+-- Năm tài khoản 
 CREATE USER u_owner_a IDENTIFIED BY Btl2026;
 CREATE USER u_owner_b IDENTIFIED BY Btl2026;
 CREATE USER sp_01     IDENTIFIED BY Btl2026;
