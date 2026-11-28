@@ -1,9 +1,7 @@
 """
 load_oracle.py - Nạp bộ CSV xuất từ PostgreSQL (06_export_csv.sql) vào Oracle FREEPDB1.
-Chạy bằng tài khoản WALLET, ngay sau 01_ora_schema.sql:
-  py load_oracle.py --src wallet_1m --csv-dir C:/btl/out
-Cuối cùng in số dòng và md5 tập giao dịch theo ĐÚNG định dạng của 02_load_data.sql,
-để so với md5 bên PostgreSQL (phải trùng nhau).
+Chạy bằng tài khoản WALLET, ngay sau 01_ora_schema.sql: py load_oracle.py --src wallet_1m --csv-dir C:/btl/out
+In số dòng và md5 tập giao dịch theo ĐÚNG định dạng của 02_load_data.sql, dùng so sánh với md5 bên PostgreSQL (phải trùng nhau).
 """
 import argparse
 import csv
