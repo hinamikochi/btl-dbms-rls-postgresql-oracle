@@ -1,9 +1,8 @@
 """
 bench_rq3_oracle.py - Đo p95, chi phí ghi, dung lượng chỉ mục trên Oracle (6.1-6.3).
-Quy trình GIỐNG HỆT bench_rq3.py của PostgreSQL để hai hệ so được với nhau:
-cùng hai nhóm ví, 5 lượt, thứ tự cấu hình xoay vòng, mỗi lượt x cấu hình một phiên sp_01 mới,
-làm ấm mỗi ví 1 lần, 200 truy vấn xen kẽ (100 + 100), p95 theo hạng gần nhất,
-ghi 10.000 giao dịch (5 lần, ROLLBACK).
+Quy trình làm giống bench_rq3.py của PostgreSQL để hai hệ so được với nhau:
+Điều kiện giống nhau: cùng hai nhóm ví, 5 lượt, thứ tự cấu hình xoay vòng, mỗi lượt x cấu hình một phiên sp_01 mới,
+Làm ấm mỗi ví 1 lần, 200 truy vấn xen kẽ, p95 theo hạng gần nhất, ghi 10.000 giao dịch (5 lần, ROLLBACK).
   py bench_rq3_oracle.py --tag ora_1m --sql-dir C:/btl/oracle/sql --out C:/btl/out
 Tắt dịch vụ PostgreSQL trong lúc đo.
 """
